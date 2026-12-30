@@ -44,7 +44,7 @@ pub fn unparse_pat(pat: &Pat, total_indent_size: usize) -> Vec<String> {
                 _ => {
                     let mut unparsed = unparsed;
                     unparsed[0] = unparsed[0].trim().strip_prefix("let ").unwrap().to_string();
-                    let last_idx = unparsed.len();
+                    let last_idx = unparsed.len() - 1;
                     unparsed[last_idx] = unparsed[last_idx].strip_suffix(";").unwrap().to_string();
 
                     unparsed

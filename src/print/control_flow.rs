@@ -357,6 +357,21 @@ mod test {
         "#
     );
 
+    #[test]
+    fn control_for_struct_patterns() {
+        for input in [
+            r#"html! { @for StructAB { a, b } in array { p { "a: " (a) ", b: " (b) } } }"#,
+            r#"html! { @for Item { a: long_field_name_one, b: long_field_name_two, c: long_field_name_three, d: long_field_name_four, .. } in array { p { (long_field_name_one) } } }"#,
+        ] {
+            let formatted = crate::try_fmt_file(input, &DEFAULT_OPTIONS).unwrap();
+            assert!(formatted.contains(" in array {"));
+            assert_eq!(
+                crate::try_fmt_file(&formatted, &DEFAULT_OPTIONS).unwrap(),
+                formatted
+            );
+        }
+    }
+
     test_default!(
         control_let,
         r#"
